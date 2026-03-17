@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nebula - Space Tourism Booking</title>
+    <meta name="description" content="Book your cosmic vacation to Mars, the Moon, and beyond.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas id="particles-canvas"></canvas>
+    <div id="glow-cursor"></div>
+    
+    <nav class="navbar">
+        <div class="logo">NEBULA<span>SPACE</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#booking">Book Trip</a></li>
+        </ul>
+        <a href="#booking" class="cta-button">Board Now</a>
+    </nav>
+
+    <main id="main-content">
+        <header id="home" class="hero">
+            <div class="hero-content">
+                <span class="badge" id="next-launch-badge">Next Launch: Orion V</span>
+                <h1 class="typography-3d" data-text="Cosmos">Journey to the <br><span class="gradient-text">Cosmos</span></h1>
+                <p>Experience the ultimate cosmic vacation. Book luxury travel to the Moon, Mars, orbital stations, and beyond.</p>
+                
+                <div class="countdown-container" id="countdown">
+                    <div class="countdown-item">
+                        <span class="countdown-val" id="days">00</span>
+                        <span class="countdown-label">Days</span>
+                    </div>
+                    <span class="countdown-colon">:</span>
+                    <div class="countdown-item">
+                        <span class="countdown-val" id="hours">00</span>
+                        <span class="countdown-label">Hours</span>
+                    </div>
+                    <span class="countdown-colon">:</span>
+                    <div class="countdown-item">
+                        <span class="countdown-val" id="minutes">00</span>
+                        <span class="countdown-label">Mins</span>
+                    </div>
+                    <span class="countdown-colon">:</span>
+                    <div class="countdown-item">
+                        <span class="countdown-val" id="seconds">00</span>
+                        <span class="countdown-label">Secs</span>
+                    </div>
+                </div>
+
+                <div class="hero-buttons">
+                    <a href="#destinations" class="btn primary-btn creative-text-btn">Explore Worlds</a>
+                    <a href="#booking" class="btn secondary-btn creative-text-btn">Book Flight</a>
+                </div>
+            </div>
+            <div class="hero-graphic">
+                <div class="orb orb-1"></div>
+                <div class="orb orb-2"></div>
+                <div class="glass-card main-card warp-core interactive-tilt">
+                    <div class="planet-render mars-planet"></div>
+                    <div class="glass-overlay">
+                        <h3>Mars Colony Alpha</h3>
+                        <p class="status"><span class="pulse"></span> Accepting Passengers</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section id="destinations" class="showcase-section">
+            <h2 class="section-title typography-3d" data-text="Destinations">Cosmic <span class="gradient-text">Destinations</span></h2>
+            
+            <!-- Timeline (Easy Option) -->
+            <div class="visual-timeline">
+                <div class="timeline-line"></div>
+                <div class="timeline-steps">
+                    <div class="timeline-step active" data-target="moon">2030 <br><span>Lunar base</span></div>
+                    <div class="timeline-step" data-target="station">2035 <br><span>Orbital Reef</span></div>
+                    <div class="timeline-step" data-target="mars">2042 <br><span>Mars Colony</span></div>
+                    <div class="timeline-step" data-target="titan">2060 <br><span>Titan Outpost</span></div>
+                </div>
+            </div>
+
+            <!-- Interactive Info Cards (Medium Option) with Tilt Effect (Medium Option) -->
+            <div class="grid-container">
+                <div class="glass-card feature-card planet-card interactive-tilt" data-planet="moon">
+                    <div class="card-icon floating-icon">🌖</div>
+                    <h3>Lunar Base</h3>
+                    <p>Experience 1/6th gravity in our luxury domes overlooking the Sea of Tranquility.</p>
+                    <div class="price">From $45,000</div>
+                    <button class="expand-btn">View Suites →</button>
+                    <div class="card-glow"></div>
+                </div>
+                
+                <div class="glass-card feature-card planet-card interactive-tilt" data-planet="mars">
+                    <div class="card-icon floating-icon" style="animation-delay: 1s">🔴</div>
+                    <h3>Mars Olympus</h3>
+                    <p>Hike the largest volcano in the solar system and relax in subterranean thermal spas.</p>
+                    <div class="price">From $250,000</div>
+                    <button class="expand-btn">View Suites →</button>
+                    <div class="card-glow"></div>
+                </div>
+                
+                <div class="glass-card feature-card planet-card interactive-tilt" data-planet="station">
+                    <div class="card-icon floating-icon" style="animation-delay: 2s">🛰️</div>
+                    <h3>Orbital Reef</h3>
+                    <p>Enjoy zero-gravity recreation and 360-degree views of Earth from our premiere space hotel.</p>
+                    <div class="price">From $12,000</div>
+                    <button class="expand-btn">View Suites →</button>
+                    <div class="card-glow"></div>
+                </div>
+                
+                <div class="glass-card feature-card planet-card interactive-tilt" data-planet="titan">
+                    <div class="card-icon floating-icon" style="animation-delay: 3s">🪐</div>
+                    <h3>Titan Outpost</h3>
+                    <p>Sail the methane lakes of Saturn's largest moon on a thrilling expedition class cruiser.</p>
+                    <div class="price">From $890,000</div>
+                    <button class="expand-btn">View Suites →</button>
+                    <div class="card-glow"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="booking" class="booking-section">
+            <div class="glass-card booking-card interactive-tilt">
+                <div id="booking-ui">
+                    <h2 class="typography-3d" data-text="Flight">Book Your <span class="gradient-text">Flight</span></h2>
+                    <p>Secure your boarding pass for the next orbital transfer.</p>
+                    <form id="booking-form">
+                        <div class="form-group">
+                            <input type="text" id="passenger" placeholder="Passenger Name" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <select id="destination" required>
+                                    <option value="" disabled selected>Destination</option>
+                                    <option value="moon">Lunar Base</option>
+                                    <option value="mars">Mars Olympus</option>
+                                    <option value="station">Orbital Reef</option>
+                                    <option value="titan">Titan Outpost</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <input type="date" id="date" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <select id="class" required>
+                                <option value="" disabled selected>Cabin Class</option>
+                                <option value="economy">Stardrive Shuttle</option>
+                                <option value="business">Nebula Cruiser</option>
+                                <option value="first">Cosmic First Class</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="cta-button large-cta creative-text-btn" id="launch-btn">
+                            Initiate Launch Sequence 🚀
+                        </button>
+                    </form>
+                </div>
+                <div id="success-ui" class="hidden">
+                    <div class="success-icon">✨</div>
+                    <h2>Tickets <span class="gradient-text">Confirmed!</span></h2>
+                    <p>Your journey to the stars is secured. Please check your neural link for the itinerary.</p>
+                    <button id="reset-btn" class="btn secondary-btn" style="margin-top:2rem">Book Another Flight</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Fullpage Destination View -->
+    <div id="fullpage-view">
+        <button class="fp-close-btn">&times; Back</button>
+        
+        <!-- Hero Section -->
+        <section class="fp-section fp-hero" id="fp-hero">
+            <div class="fp-hero-bg" id="fp-hero-bg"></div>
+            <div class="fp-hero-content">
+                <span class="badge" id="fp-type">Lunar Retreat</span>
+                <h1 id="fp-title" class="typography-3d" data-text="Title">Destination</h1>
+                <p id="fp-subtitle">Location details</p>
+                <div class="scroll-indicator">
+                    <span>Scroll to explore</span>
+                    <div class="arrow">↓</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Description Section -->
+        <section class="fp-section fp-description scroll-anim">
+            <div class="fp-container">
+                <h2 class="fp-section-title">About this habitat</h2>
+                <p id="fp-desc-text" class="fp-lead-text">Full description goes here.</p>
+                
+                <h3 class="fp-subsection-title">Amenities</h3>
+                <ul class="fp-amenities-list" id="fp-amenities">
+                    <!-- Amenities injected via JS -->
+                </ul>
+            </div>
+        </section>
+
+        <!-- Images Section -->
+        <section class="fp-section fp-images scroll-anim">
+            <div class="fp-container">
+                <h2 class="fp-section-title">Views</h2>
+                <div class="fp-image-gallery" id="fp-gallery">
+                    <!-- Images injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section class="fp-section fp-pricing scroll-anim">
+            <div class="fp-container">
+                <div class="fp-pricing-card glass-card">
+                    <div class="fp-price-header">
+                        <span class="fp-current-price" id="fp-price">$45,000</span>
+                        <span class="fp-price-unit">/ night</span>
+                    </div>
+                    
+                    <div class="fp-cost-sheet">
+                        <div class="fp-cost-item">
+                            <span>Base Habitat Rate</span>
+                            <span id="fp-cost-base">$30,000</span>
+                        </div>
+                        <div class="fp-cost-item">
+                            <span>Life Support Tax</span>
+                            <span id="fp-cost-tax">$10,000</span>
+                        </div>
+                        <div class="fp-cost-item">
+                            <span>Oxygen Surcharge</span>
+                            <span id="fp-cost-o2">$5,000</span>
+                        </div>
+                        <hr class="cost-divider">
+                        <div class="fp-cost-item total">
+                            <span>Total (incl. Launch)</span>
+                            <span id="fp-cost-total">$45,000</span>
+                        </div>
+                    </div>
+
+                    <button class="cta-button large-cta select-destination-btn creative-text-btn">Select for Launch</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 NebulaSpace. Engineered for the Space Tourism Hackathon.</p>
+    </footer>
+
+    <!-- Rocket Launch Overlay -->
+    <div id="launch-overlay" class="hidden">
+        <div class="stars-bg"></div>
+        <div class="rocket-container" id="rocket">
+            <div class="rocket-body">🚀</div>
+            <div class="exhaust"></div>
+        </div>
+        <div class="launch-text creative-text-btn" id="launch-text">LIFTOFF!</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
